@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/* ─── Custom theme tokens ─────────────────────────────────── */
+@theme inline {
+  --color-navy:      #000080;
+  --color-navy-dark: #000060;
+  --color-navy-mid:  #00009a;
+  --color-accent:    #c3cfe9;
+  --color-accent-dim:#8ba4cc;
+  --color-gold:      #f0c040;
+  --color-gold-dim:  #b8902a;
+  --color-surface:   #00004a;
+  --color-surface-2: #000060;
+  --color-border:    #1a2a6c;
+  --color-terminal-bg: #0a0e1a;
+  --color-terminal-green: #39ff6a;
+
+  --font-display: var(--font-lora);
+  --font-body:    var(--font-lora);
+  --font-mono:    var(--font-jetbrains);
+}
+
+/* ─── Base reset / body ───────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000080;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(195, 207, 233, 0.08) 1px, transparent 0);
+  background-size: 28px 28px;
+  color: #e8edf8;
+  font-family: var(--font-lora), Georgia, serif;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+/* ─── Animations ──────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease both;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.4s ease both;
+}
+
+/* ─── Staggered children ──────────────────────────────────── */
+.stagger > * {
+  animation: fadeInUp 0.6s ease both;
+}
+.stagger > *:nth-child(1)  { animation-delay: 0.05s; }
+.stagger > *:nth-child(2)  { animation-delay: 0.12s; }
+.stagger > *:nth-child(3)  { animation-delay: 0.19s; }
+.stagger > *:nth-child(4)  { animation-delay: 0.26s; }
+.stagger > *:nth-child(5)  { animation-delay: 0.33s; }
+.stagger > *:nth-child(6)  { animation-delay: 0.40s; }
+.stagger > *:nth-child(7)  { animation-delay: 0.47s; }
+.stagger > *:nth-child(8)  { animation-delay: 0.54s; }
+.stagger > *:nth-child(9)  { animation-delay: 0.61s; }
+.stagger > *:nth-child(10) { animation-delay: 0.68s; }
+.stagger > *:nth-child(11) { animation-delay: 0.75s; }
+.stagger > *:nth-child(12) { animation-delay: 0.82s; }
+.stagger > *:nth-child(13) { animation-delay: 0.89s; }
+.stagger > *:nth-child(14) { animation-delay: 0.96s; }
+.stagger > *:nth-child(15) { animation-delay: 1.03s; }
+.stagger > *:nth-child(16) { animation-delay: 1.10s; }
+.stagger > *:nth-child(17) { animation-delay: 1.17s; }
+.stagger > *:nth-child(18) { animation-delay: 1.24s; }
+
+/* ─── Sticky navbar ───────────────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(0, 0, 80, 0.85);
+  border-bottom: 1px solid rgba(195, 207, 233, 0.15);
+  animation: slideDown 0.4s ease both;
+}
+
+/* ─── Terminal code block ─────────────────────────────────── */
+.terminal-block {
+  background: #080c18;
+  border: 1px solid rgba(57, 255, 106, 0.18);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(57,255,106,0.05),
+    0 8px 32px rgba(0,0,0,0.6),
+    0 0 40px rgba(0,0,128,0.3) inset;
+}
+
+.terminal-topbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #0f1626;
+  border-bottom: 1px solid rgba(57,255,106,0.12);
+}
+
+.terminal-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.terminal-code {
+  display: block;
+  padding: 1.2rem 1.4rem;
+  font-family: var(--font-jetbrains), 'Courier New', monospace;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #39ff6a;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* ─── Section number decoration ──────────────────────────── */
+.section-number {
+  position: absolute;
+  top: -0.3rem;
+  left: -1.5rem;
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(195, 207, 233, 0.06);
+  font-family: var(--font-jetbrains), monospace;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ─── Video glow wrapper ──────────────────────────────────── */
+.video-glow {
+  box-shadow:
+    0 0 0 1px rgba(195,207,233,0.12),
+    0 16px 56px rgba(0,0,0,0.7),
+    0 0 60px rgba(195,207,233,0.08);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000060;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(195,207,233,0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(195,207,233,0.45);
+}
